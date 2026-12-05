@@ -1,15 +1,20 @@
+import csv
+
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db import transaction
+from django.core.exceptions import ValidationError
 from django.db.models import Case, Q, Value, When
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe, require_http_methods
 
-from .forms import PolishItemForm
+from .csv_io import FIELDS as CSV_FIELDS, read_items, spreadsheet_cell
+from .forms import InventoryCsvForm, PolishItemForm
 from .models import PolishItem
 from .storage import delete_swatch, swatch_path
 
@@ -85,6 +90,37 @@ def inventory(request):
 def inventory_detail(request, pk):
     item = get_object_or_404(owner_items(request), pk=pk)
     return render(request, "inventory/detail.html", {"item": item})
+
+
+@never_cache
+@login_required(login_url="painted_tips:login")
+@require_http_methods(["GET", "POST"])
+def import_csv(request):
+    form = InventoryCsvForm(request.POST, request.FILES) if request.method == "POST" else InventoryCsvForm()
+    if form.is_valid():
+        try:
+            items = read_items(form.cleaned_data["file"], request.user)
+        except ValidationError as error:
+            form.add_error("file", error)
+        else:
+            with transaction.atomic():
+                PolishItem.objects.bulk_create(items)
+            messages.success(request, f"Imported {len(items)} polish item(s) into your private inventory.")
+            return redirect("painted_tips:inventory")
+    return render(request, "inventory/import_csv.html", {"form": form})
+
+
+@never_cache
+@login_required(login_url="painted_tips:login")
+@require_safe
+def export_csv(request):
+    response = HttpResponse("\ufeff", content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = 'attachment; filename="painted-tips-inventory.csv"'
+    writer = csv.writer(response, quoting=csv.QUOTE_ALL)
+    writer.writerow(CSV_FIELDS)
+    items = owner_items(request).order_by("brand", "name", "pk").values_list(*CSV_FIELDS)
+    writer.writerows([spreadsheet_cell(value) for value in row] for row in items.iterator())
+    return response
 
 
 @never_cache

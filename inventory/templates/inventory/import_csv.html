@@ -1,0 +1,18 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}Import CSV | Painted Tips{% endblock %}
+{% block content %}
+<h1>Import polish from CSV</h1>
+<p>Upload a UTF-8 CSV file up to 5 MiB with up to 5,000 polish rows. Enter a brand, name and condition on every row. Color, private notes and public description are optional.</p>
+<p>Use these column names:</p>
+<pre><code>brand,name,condition,color,notes,public_description</code></pre>
+<p>Every row creates a new private item. Uploading the same file again creates duplicates.</p>
+<form method="post" enctype="multipart/form-data" class="form-stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="polish-actions">
+        <button class="button" type="submit">Import CSV</button>
+        <a href="{% url 'painted_tips:inventory' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

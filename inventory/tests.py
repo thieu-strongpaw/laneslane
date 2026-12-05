@@ -1,4 +1,5 @@
-from io import BytesIO
+import csv
+from io import BytesIO, StringIO
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
@@ -66,6 +67,47 @@ class InventoryTests(TestCase):
         response = self.client.post(url("logout"), {"next": "//example.test/"})
         self.assertRedirects(response, url("landing"))
         self.assertEqual(self.client.get(url("inventory")).status_code, 302)
+
+    def test_csv_routes_require_login_and_import_requires_csrf(self):
+        for route in ("inventory_import", "inventory_export"):
+            self.assertRedirects(self.client.get(url(route)), f"{url('login')}?next={url(route)}")
+        self.assertEqual(self.client.post(url("inventory_import")).status_code, 302)
+        guarded = Client(enforce_csrf_checks=True)
+        guarded.force_login(self.owner)
+        self.assertEqual(guarded.post(url("inventory_import")).status_code, 403)
+
+    def test_csv_import_creates_private_items_and_rejects_invalid_batches(self):
+        self.client.force_login(self.owner)
+        endpoint = url("inventory_import")
+        bad = b"brand,name,condition\nStudio,Valid,New\nStudio,,New\n"
+        response = self.client.post(endpoint, {"file": SimpleUploadedFile("bad.csv", bad)})
+        self.assertContains(response, "Line 3, name:")
+        self.assertFalse(PolishItem.objects.filter(name="Valid").exists())
+        forbidden = b"brand,name,condition,is_public\nStudio,Blue,New,True\n"
+        response = self.client.post(endpoint, {"file": SimpleUploadedFile("publish.csv", forbidden)})
+        self.assertContains(response, "Use the listed column names")
+        good = '\ufeffbrand,name,condition,notes\nStudio,"Bleu, foncé",New,"Line one\nLine two"\n'.encode()
+        response = self.client.post(endpoint, {"file": SimpleUploadedFile("good.csv", good)}, follow=True)
+        self.assertContains(response, "Imported 1 polish")
+        item = PolishItem.objects.get(name="Bleu, foncé")
+        self.assertEqual(item.owner, self.owner)
+        self.assertEqual(item.notes, "Line one\nLine two")
+        self.assertFalse(item.is_public)
+
+    def test_csv_export_is_owner_scoped_and_escapes_spreadsheet_formulas(self):
+        self.polish.notes = "=1+1"
+        self.polish.save()
+        PolishItem.objects.create(owner=self.other, brand="Other", name="Hidden", condition="New")
+        self.client.force_login(self.owner)
+        response = self.client.get(url("inventory_export"))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("attachment", response["Content-Disposition"])
+        self.assertIn("no-store", response["Cache-Control"])
+        rows = list(csv.DictReader(StringIO(response.content.decode("utf-8-sig"))))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["name"], self.polish.name)
+        self.assertEqual(rows[0]["notes"], "'=1+1")
+        self.assertNotIn("owner", rows[0])
 
     def test_create_edit_filter_and_delete(self):
         self.client.force_login(self.owner)

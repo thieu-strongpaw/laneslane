@@ -21,7 +21,13 @@ Run `createsuperuser` only when you need a local admin account. Use `/admin/` to
 
 Inventory items start private. Only the owner can manage them, and only explicitly published fields and images appear in the public collection. Inventory uploads live under `inventory-media/` and are delivered through access-checked Django views. Keep that directory outside any web-server alias or static root.
 
-## Import a Painted Tips inventory
+## Import and export inventory CSVs
+
+Sign in to Painted Tips and open **Inventory** to find **Import CSV** and **Export CSV**. Import accepts UTF-8 comma-separated files up to 5 MiB and 5,000 rows. It requires `brand`, `name` and `condition`, and accepts optional `color`, `notes` and `public_description`. Each row creates a new private item. Repeating an upload creates duplicates. If any row is invalid, the upload adds zero items.
+
+Export downloads all of your inventory’s CSV fields, including private notes. Keep that file private. CSVs exclude images, publication status and account information. Formula-like cell values get a leading apostrophe for spreadsheet safety.
+
+## Import a legacy Painted Tips database
 
 Use a consistent snapshot of the source SQLite database and an isolated copy of the destination for rehearsal. Review the source-owner to destination-account mapping before import. Use the same dataset identifier for subsequent runs of the same source.
 
