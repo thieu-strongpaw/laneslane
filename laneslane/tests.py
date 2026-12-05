@@ -4,11 +4,25 @@ import sys
 import tempfile
 from pathlib import Path
 from django.test import TestCase
+from django.contrib.staticfiles import finders
 from django.urls import reverse
 from gallery.models import Album, GalleryImage
 
 
 class DeploymentTests(TestCase):
+    def test_brand_navigation_and_shared_assets(self):
+        painted_tips_url = "/painted-tips/"
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, f'href="{painted_tips_url}"')
+        painted_tips = self.client.get(painted_tips_url)
+        self.assertContains(painted_tips, 'href="/"')
+        self.assertTemplateUsed(home, "artist/base.html")
+        self.assertTemplateUsed(painted_tips, "painted_tips/base.html")
+        for asset in ("css/base.css", "js/base.js"):
+            self.assertIsNotNone(finders.find(asset))
+            self.assertContains(home, f"/static/{asset}")
+            self.assertContains(painted_tips, f"/static/{asset}")
+
     def test_root_home_and_legacy_redirect(self):
         self.assertEqual(reverse('home'), '/')
         self.assertEqual(self.client.get('/').status_code, 200)
@@ -43,6 +57,8 @@ class DeploymentTests(TestCase):
                 "from django.conf import settings; "
                 "assert not settings.DEBUG; "
                 "assert settings.ALLOWED_HOSTS == ['art.example.com']; "
-                "assert settings.SESSION_COOKIE_SECURE"
+                "assert settings.SESSION_COOKIE_SECURE; "
+                "assert not settings.INVENTORY_MEDIA_ROOT.is_relative_to(settings.MEDIA_ROOT); "
+                "assert settings.STORAGES['inventory_private']['OPTIONS']['location'] == settings.INVENTORY_MEDIA_ROOT"
             ], env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)

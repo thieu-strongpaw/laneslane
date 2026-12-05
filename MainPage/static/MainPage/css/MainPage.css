@@ -1,5 +1,53 @@
 /* MainPage/static/MainPage/css/MainPage.css */
 
+.header {
+    --hero-direction: 135deg;
+    --hero-start: var(--color-peach);
+    --hero-end: var(--color-background);
+    --hero-base: var(--color-background);
+    --hero-image: none;
+
+    min-height: 115vh;
+    min-height: 115svh;
+    padding-bottom: 15vh;
+    padding-bottom: 15svh;
+    color: var(--color-accent);
+    background-color: var(--hero-base);
+    background-image:
+        linear-gradient(var(--hero-direction), var(--hero-start), var(--hero-end)),
+        var(--hero-image);
+    background-size: cover;
+    background-position: center;
+}
+
+.banner {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 2rem clamp(var(--space-md), 5vw, 4rem);
+    text-align: center;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 9vw, 7rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.banner p {
+    margin: 0;
+    max-width: 38rem;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.main-content {
+    margin: var(--space-lg) 0;
+}
 
 /* ==========================================
    ARTIST PROFILE
@@ -31,7 +79,6 @@
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 12px;
 }
 
 
@@ -53,10 +100,6 @@
    ========================================== */
 
 .spotlight-card {
-    background-color: #fff6f1;
-    border: 1px solid #803215;
-    border-radius: 16px;
-    padding: 1.5rem;
     margin-bottom: 2rem;
 }
 
@@ -87,7 +130,6 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center;
-    border-radius: 12px;
 }
 
 
@@ -159,15 +201,13 @@
 
 /* Warm paper cards give featured artwork a little room to breathe. */
 .spotlight-card {
-    background: #fffaf7;
-    border: 1px solid #e5c9ba;
-    border-top: 4px solid #803215;
+    border-top: 4px solid var(--color-accent);
     padding: clamp(1.25rem, 3vw, 2rem);
     box-shadow: 0 10px 28px rgba(128, 50, 21, 0.08);
 }
-.spotlight-title { color: #803215; font-size: clamp(1.4rem, 3vw, 2rem); }
+.spotlight-title { color: var(--color-accent); font-size: clamp(1.4rem, 3vw, 2rem); }
 .spotlight-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; }
-.spotlight-image { aspect-ratio: auto; max-height: 32rem; object-fit: contain; background: #fff6f1; }
+.spotlight-image { aspect-ratio: auto; max-height: 32rem; object-fit: contain; background: var(--color-background); }
 .spotlight-description { max-width: 55ch; }
 @media (max-width: 768px) {
     .spotlight-body { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }

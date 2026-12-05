@@ -1,0 +1,9 @@
+{% extends "inventory/layout.html" %}
+
+{% block content %}
+<section class="painted-tips-intro" aria-labelledby="painted-tips-heading">
+    <h1 id="painted-tips-heading">Painted Tips</h1>
+    <p>A nail polish collection of favorite shades and swatches.</p>
+    <a class="button" href="{% url 'painted_tips:collection' %}">Explore the collection</a>
+</section>
+{% endblock %}

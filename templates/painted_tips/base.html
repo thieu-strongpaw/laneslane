@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Painted Tips{% endblock %}
+{% block body_class %}painted-tips{% endblock %}
+{% block brand %}Painted Tips{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/painted-tips-layout.css' %}">
+{% endblock %}
+
+{% block navigation %}
+    <li><a href="{% url 'painted_tips:landing' %}">Home</a></li>
+    <li><a href="{% url 'painted_tips:collection' %}">Collection</a></li>
+    {% if user.is_authenticated %}
+        <li><a href="{% url 'painted_tips:inventory' %}">Inventory</a></li>
+        <li>
+            <form method="post" action="{% url 'painted_tips:logout' %}">
+                {% csrf_token %}
+                <button class="nav-action" type="submit">Log out</button>
+            </form>
+        </li>
+    {% else %}
+        <li><a href="{% url 'painted_tips:login' %}">Log in</a></li>
+    {% endif %}
+    <li><a class="brand-link" href="{% url 'home' %}">Return to Lane's Lane</a></li>
+{% endblock %}

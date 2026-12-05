@@ -1,0 +1,19 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}Collection | Painted Tips{% endblock %}
+{% block content %}
+<h1>Collection</h1>
+<div class="polish-grid">
+    {% for item in items %}
+        <article class="card polish-card">
+            {% if item.has_swatch %}
+                <img class="content-image polish-swatch" src="{% url 'painted_tips:collection_swatch' item.pk %}" alt="Swatch of {{ item.name }}" loading="lazy">
+            {% endif %}
+            <h2><a href="{% url 'painted_tips:collection_detail' item.pk %}">{{ item.name }}</a></h2>
+            <p>{{ item.brand }}{% if item.color %} · {{ item.color }}{% endif %}</p>
+        </article>
+    {% empty %}
+        <p>No nail polishes have been published yet. Check back later for new additions.</p>
+    {% endfor %}
+</div>
+{% endblock %}

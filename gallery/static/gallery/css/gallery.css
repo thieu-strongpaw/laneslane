@@ -23,12 +23,9 @@
 }
 
 .gallery-image img {
-    display: block;
     width: 100%;
-    height: auto;
     max-height: 36rem;
     object-fit: contain;
-    border-radius: 12px;
 }
 
 .gallery-image-alttext {

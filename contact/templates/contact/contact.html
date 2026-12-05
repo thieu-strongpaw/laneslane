@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "artist/base.html" %}
 {% load static %}
 {% block title %}Contact info | Lane's Lane{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'contact/css/contact.css' %}">{% endblock %}
@@ -8,7 +8,7 @@
     {% if contact %}
         {% if contact.introduction %}<div class="contact-intro">{{ contact.introduction|linebreaks }}</div>{% endif %}
         {% if contact.email or contact.phone or contact.studio_details or contact.website_url %}
-        <dl class="contact-details">
+        <dl class="card contact-details">
             {% if contact.email %}<div><dt>Email</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>{% endif %}
             {% if contact.phone %}<div><dt>Phone</dt><dd>{{ contact.phone }}</dd></div>{% endif %}
             {% if contact.studio_details %}<div><dt>Studio &amp; visits</dt><dd>{{ contact.studio_details|linebreaks }}</dd></div>{% endif %}

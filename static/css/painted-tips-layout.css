@@ -1,0 +1,7 @@
+.painted-tips .navbar {
+    --nav-background: var(--color-accent);
+    --nav-text: var(--color-on-dark);
+    --brand-link-background: var(--color-peach);
+    --brand-link-text: var(--color-text);
+    --color-focus: var(--color-on-dark);
+}

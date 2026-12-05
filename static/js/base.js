@@ -1,8 +1,23 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+const navbar = document.querySelector(".navbar");
+const menuButton = navbar?.querySelector(".menu-toggle");
+const navLinks = navbar?.querySelector(".nav-links");
 
-menuButton.addEventListener("click", () => {
-	const isOpen = navLinks.classList.toggle("active");
+if (menuButton && navLinks) {
+    navbar.dataset.collapsible = "";
 
-	menuButton.setAttribute("aria-expanded", String(isOpen));
-});
+    function setMenuOpen(isOpen) {
+        navLinks.classList.toggle("active", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") === "false");
+    });
+
+    navbar.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.offsetWidth && navLinks.classList.contains("active")) {
+            setMenuOpen(false);
+            menuButton.focus();
+        }
+    });
+}

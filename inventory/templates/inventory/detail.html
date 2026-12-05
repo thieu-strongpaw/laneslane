@@ -1,0 +1,37 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}{{ item.name }} inventory | Painted Tips{% endblock %}
+{% block content %}
+<p><a href="{% url 'painted_tips:inventory' %}">Back to inventory</a></p>
+<h1>{{ item.name }}</h1>
+<p>{{ item.brand }}{% if item.color %} · {{ item.color }}{% endif %}</p>
+{% if item.swatch_image %}
+    <img class="content-image polish-swatch-detail" src="{% url 'painted_tips:inventory_swatch' item.pk %}" alt="Swatch of {{ item.name }}">
+{% endif %}
+<dl class="polish-fields">
+    <dt>Condition</dt>
+    <dd>{{ item.condition }}</dd>
+    <dt>Visibility</dt>
+    <dd>{% if item.is_public %}Published{% else %}Private{% endif %}</dd>
+    <dt>Private notes</dt>
+    <dd>{{ item.notes|default:"No notes."|linebreaksbr }}</dd>
+    <dt>Public description</dt>
+    <dd>{{ item.public_description|default:"No description."|linebreaksbr }}</dd>
+</dl>
+<div class="polish-actions">
+    <a class="button" href="{% url 'painted_tips:inventory_edit' item.pk %}">Edit</a>
+    {% if item.is_public %}
+        <form method="post" action="{% url 'painted_tips:inventory_unpublish' item.pk %}">
+            {% csrf_token %}
+            <button class="button" type="submit">Unpublish</button>
+        </form>
+        <a href="{% url 'painted_tips:collection_detail' item.pk %}">View in collection</a>
+    {% else %}
+        <form method="post" action="{% url 'painted_tips:inventory_publish' item.pk %}">
+            {% csrf_token %}
+            <button class="button" type="submit">Publish to collection</button>
+        </form>
+    {% endif %}
+    <a href="{% url 'painted_tips:inventory_delete' item.pk %}">Delete</a>
+</div>
+{% endblock %}

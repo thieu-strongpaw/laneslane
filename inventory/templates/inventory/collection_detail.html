@@ -1,0 +1,12 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}{{ item.name }} | Painted Tips{% endblock %}
+{% block content %}
+<p><a href="{% url 'painted_tips:collection' %}">Back to collection</a></p>
+<h1>{{ item.name }}</h1>
+<p>{{ item.brand }}{% if item.color %} · {{ item.color }}{% endif %}</p>
+{% if item.has_swatch %}
+    <img class="content-image polish-swatch-detail" src="{% url 'painted_tips:collection_swatch' item.pk %}" alt="Swatch of {{ item.name }}">
+{% endif %}
+{{ item.public_description|linebreaks }}
+{% endblock %}

@@ -1,6 +1,6 @@
 <!-- MainPage/templates/MainPage/mainpage.html -->
 
-{% extends "base.html" %}
+{% extends "artist/base.html" %}
 {% load static %}
 {% block extra_css %}
 	<link rel="stylesheet" href="{% static 'MainPage/css/MainPage.css' %}">
@@ -30,7 +30,7 @@
 					{{ artist.description|linebreaks }}
 				</div>
 				<div class="main-content-card-contents-right">
-					<img class="artist-image"
+					<img class="content-image artist-image"
 							src="{{ artist.main_image.url }}"
 							alt="{{ artist.title }}"
 							>
@@ -48,7 +48,7 @@
 
 					{% for spotlight in spotlights %}
 
-							<article class="spotlight-card">
+							<article class="card spotlight-card">
 
 									<h3 class="spotlight-title">
 											{{ spotlight.title }}
@@ -57,7 +57,7 @@
 									<div class="spotlight-body">
 
 											<img
-													class="spotlight-image"
+												class="content-image spotlight-image"
 													src="{{ spotlight.image.url }}"
 													alt="{{ spotlight.title }}"
 											>

@@ -1,4 +1,20 @@
-/* static/css/base.css */
+:root {
+    --color-text: #202b30;
+    --color-background: #fff6f1;
+    --color-surface: #fffaf7;
+    --color-accent: #803215;
+    --color-border: #e5c9ba;
+    --color-focus: #184c91;
+    --color-on-dark: #fff;
+    --color-dark: #091e2b;
+    --color-peach: #ffc1aa;
+    --font-body: system-ui, sans-serif;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --radius-image: 12px;
+    --radius-card: 16px;
+}
 
 /* Shared page layout */
 * , *::before, *::after {
@@ -7,9 +23,9 @@
 
 body {
     margin: 0;
-    color: #202b30;
-    background-color: #fff6f1;
-    font-family: system-ui, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    font-family: var(--font-body);
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
@@ -18,58 +34,28 @@ body {
     width: 100%;
     max-width: 75rem;
     margin-inline: auto;
-    padding: clamp(1rem, 4vw, 3rem);
+    padding: clamp(var(--space-md), 4vw, 3rem);
     min-width: 0;
 }
 
-.main-content {
-    margin: 1.5rem 0;
+.skip-link {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 101;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transform: translateY(calc(-100% - var(--space-md)));
 }
 
-/* Hero: one continuous gradient over a dark base (and optional photo). */
-.header {
-    --hero-direction: 135deg;
-    --hero-blue: #ffc1aa;
-    --hero-green: #fff6f1;
-    --hero-base: #fff6f1;
-    --hero-image: none;
-
-    min-height: 115vh;
-    min-height: 115svh;
-    padding-bottom: 15vh;
-    padding-bottom: 15svh;
-    color: #803215;
-    background-color: var(--hero-base);
-    background-image:
-        linear-gradient(var(--hero-direction), var(--hero-blue), var(--hero-green)),
-        var(--hero-image);
-    background-size: cover;
-    background-position: center;
+.skip-link:focus {
+    transform: none;
 }
 
-.banner {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    padding: 2rem clamp(1rem, 5vw, 4rem);
-    text-align: center;
-}
-
-.banner h1 {
-    margin: 0;
-    font-size: clamp(2.75rem, 9vw, 7rem);
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-}
-
-.banner p {
-    margin: 0;
-    max-width: 38rem;
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
+:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 /* Keep this a body child: a short header wrapper would limit sticky travel. */
@@ -80,10 +66,10 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding: 0.5rem 1rem;
-    background-color: #ffc1aa;
-    color: #202b30;
+    gap: var(--space-sm) var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--nav-background, var(--color-peach));
+    color: var(--nav-text, var(--color-text));
     box-shadow: 0 2px 8px rgba(9, 30, 43, 0.15);
 }
 
@@ -98,27 +84,38 @@ body {
 .nav-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: var(--space-sm) 1.25rem;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-action {
     display: block;
-    padding: 0.5rem;
+    padding: var(--space-sm);
     color: inherit;
     text-decoration: none;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-action:hover {
     text-decoration: underline;
 }
 
-.nav-links a:focus-visible,
-.menu-toggle:focus-visible {
-    outline: 3px solid #184c91;
-    outline-offset: 3px;
+.nav-action {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-links .brand-link {
+    padding-inline: var(--space-md);
+    border-radius: 6px;
+    background: var(--brand-link-background, var(--color-accent));
+    color: var(--brand-link-text, var(--color-on-dark));
+    font-weight: 700;
 }
 
 .menu-toggle {
@@ -133,14 +130,15 @@ body {
 }
 
 /* Leave room for the sticky bar above linked sections. */
+#main-content,
 main [id] {
     scroll-margin-top: 6rem;
 }
 
 .footer {
-    padding: 1.5rem 1rem;
-    background-color: #091e2b;
-    color: #fff;
+    padding: var(--space-lg) var(--space-md);
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
     text-align: center;
 }
 
@@ -148,14 +146,59 @@ main [id] {
     margin: 0;
 }
 
+.button {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: var(--color-on-dark);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    text-decoration: underline;
+}
+
+.card {
+    padding: clamp(var(--space-md), 4vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+
+.form-stack label {
+    display: block;
+    font-weight: 700;
+}
+
+.form-stack :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
+    width: 100%;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    font: inherit;
+}
+
+.content-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-image);
+}
+
 @media (max-width: 768px) {
-    .menu-toggle {
+    [data-collapsible] .menu-toggle {
         display: block;
         margin-left: auto;
     }
 
     .nav-links {
-        display: none;
         flex-basis: 100%;
         flex-direction: column;
         gap: 0.25rem;
@@ -164,10 +207,11 @@ main [id] {
         overflow-y: auto;
     }
 
-    .nav-links.active {
-        display: flex;
+    [data-collapsible] .nav-links:not(.active) {
+        display: none;
     }
 
+    #main-content,
     main [id] {
         scroll-margin-top: 16rem;
     }

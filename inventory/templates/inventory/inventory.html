@@ -1,0 +1,37 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}Inventory | Painted Tips{% endblock %}
+{% block content %}
+<h1>Your inventory</h1>
+<p><a class="button" href="{% url 'painted_tips:inventory_add' %}">Add polish</a></p>
+<form method="get" class="polish-filter">
+    <div>
+        <label for="inventory-search">Search by brand, name or color</label>
+        <input id="inventory-search" type="search" name="q" value="{{ search }}">
+    </div>
+    <div>
+        <label for="inventory-visibility">Visibility</label>
+        <select id="inventory-visibility" name="visibility">
+            <option value="">All</option>
+            <option value="private"{% if visibility == "private" %} selected{% endif %}>Private</option>
+            <option value="public"{% if visibility == "public" %} selected{% endif %}>Published</option>
+        </select>
+    </div>
+    <button class="button" type="submit">Filter</button>
+</form>
+<div class="polish-grid">
+    {% for item in items %}
+        <article class="card polish-card">
+            <h2><a href="{% url 'painted_tips:inventory_detail' item.pk %}">{{ item.name }}</a></h2>
+            <p>{{ item.brand }}{% if item.color %} · {{ item.color }}{% endif %}</p>
+            <p>{% if item.is_public %}Published{% else %}Private{% endif %}</p>
+        </article>
+    {% empty %}
+        {% if search or visibility %}
+            <p>No polishes match your search or filters. <a href="{% url 'painted_tips:inventory' %}">Clear filters</a></p>
+        {% else %}
+            <p>Your inventory is empty. Use Add polish above to add your first item.</p>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}
