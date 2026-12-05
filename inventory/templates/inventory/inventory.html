@@ -3,7 +3,14 @@
 {% block title %}Inventory | Painted Tips{% endblock %}
 {% block content %}
 <h1>Your inventory</h1>
-<p><a class="button" href="{% url 'painted_tips:inventory_add' %}">Add polish</a></p>
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+<div class="polish-actions">
+    <a class="button" href="{% url 'painted_tips:inventory_add' %}">Add polish</a>
+    <a href="{% url 'painted_tips:inventory_import' %}">Import CSV</a>
+    <a href="{% url 'painted_tips:inventory_export' %}">Export CSV</a>
+</div>
 <form method="get" class="polish-filter">
     <div>
         <label for="inventory-search">Search by brand, name or color</label>

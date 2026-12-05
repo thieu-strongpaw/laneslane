@@ -6,6 +6,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .models import PolishItem
 
+
+class InventoryCsvForm(forms.Form):
+    file = forms.FileField(label="CSV file", widget=forms.FileInput(attrs={"accept": ".csv,text/csv"}))
+
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_DIMENSION = 3000
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
