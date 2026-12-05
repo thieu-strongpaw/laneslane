@@ -1,0 +1,12 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}Delete polish | Painted Tips{% endblock %}
+{% block content %}
+<h1>Delete polish</h1>
+<p>Delete {{ item.brand }} {{ item.name }} from your inventory?</p>
+<form method="post" class="polish-actions">
+    {% csrf_token %}
+    <button type="submit" class="button">Delete polish</button>
+    <a href="{% url 'painted_tips:inventory_detail' item.pk %}">Cancel</a>
+</form>
+{% endblock %}

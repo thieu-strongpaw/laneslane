@@ -1,0 +1,18 @@
+{% extends "inventory/layout.html" %}
+
+{% block title %}{% if item.pk %}Edit polish{% else %}Add polish{% endif %} | Painted Tips{% endblock %}
+{% block content %}
+<h1>{% if item.pk %}Edit polish{% else %}Add polish{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="form-stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="polish-actions">
+        <button type="submit" class="button">Save polish</button>
+        {% if item.pk %}
+            <a href="{% url 'painted_tips:inventory_detail' item.pk %}">Cancel</a>
+        {% else %}
+            <a href="{% url 'painted_tips:inventory' %}">Cancel</a>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "artist/base.html" %}
 {% load static %}
 
 {% block title %}Gallery | Lane's Lane{% endblock %}
@@ -14,7 +14,7 @@
     {% for item in images %}
     <article class="gallery-item">
         <figure class="gallery-image">
-            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            <img class="content-image" src="{{ item.image.url }}" alt="{{ item.title }}">
             {% if item.alttext %}
             <figcaption class="gallery-image-alttext">{{ item.alttext }}</figcaption>
             {% endif %}

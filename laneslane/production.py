@@ -48,6 +48,14 @@ DATA_DIR = Path(os.environ.get("DJANGO_DATA_DIR", "/var/lib/laneslane"))
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": DATA_DIR / "db.sqlite3", "OPTIONS": {"timeout": 20}}}
 MEDIA_ROOT = DATA_DIR / "media"
 STATIC_ROOT = Path(os.environ.get("DJANGO_STATIC_ROOT", "/srv/laneslane/staticfiles"))
+INVENTORY_MEDIA_ROOT = DATA_DIR / "inventory-media"
+STORAGES = {
+    **STORAGES,
+    "inventory_private": {
+        **STORAGES["inventory_private"],
+        "OPTIONS": {"location": INVENTORY_MEDIA_ROOT},
+    },
+}
 
 # SMTP is optional for browsing/contact details; configure it for password resets.
 MAILERS = {"default": {

@@ -65,6 +65,10 @@ Test the homepage `/`, gallery images, contact page, admin login, saving changes
 
 ## 5. Updates and backups
 
+Painted Tips uses `/painted-tips/` and stores protected swatches in `$DJANGO_DATA_DIR/inventory-media` (default `/var/lib/laneslane/inventory-media`). The Django daemon needs write access there. Keep this directory outside Apache's public media Alias and the collected static root. Ensure Cloudflare respects the inventory image views' cache controls and does not cache these protected routes. Test a published image before and after unpublishing it.
+
+Include the protected inventory directory in database and media snapshots. For a Painted Tips transfer, rehearse the import on an isolated destination snapshot using the [import instructions](../README.md#import-a-painted-tips-inventory). A release does not implicitly import any source records.
+
 Develop and test on the laptop, then commit and push. On the server, take a consistent backup of the live database and media before migrations. You can disable only this virtual host during maintenance (`sudo a2dissite laneslane` then reload Apache), leaving the other site running. Fetch and check out the desired commit/tag as the laneslane user, install requirements, migrate and collectstatic using the commands above. Re-enable with `sudo a2ensite laneslane`, run configtest, and reload Apache. For ordinary code/config-file updates without migrations, `sudo touch /srv/laneslane/app/deploy/apache.wsgi` recycles only this site's daemon processes on the next request.
 
 Store backups outside this PC. Live content belongs in `/var/lib/laneslane`, outside the code checkout; do not overwrite it with older laptop copies. A code rollback after schema changes can require restoring the matching database backup. Pushing to GitHub does not automatically update the server.

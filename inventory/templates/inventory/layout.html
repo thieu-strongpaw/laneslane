@@ -1,0 +1,7 @@
+{% extends "painted_tips/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'inventory/css/inventory.css' %}">
+{% endblock %}

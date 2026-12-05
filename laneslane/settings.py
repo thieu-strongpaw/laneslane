@@ -19,6 +19,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+INVENTORY_MEDIA_ROOT = BASE_DIR / "inventory-media"
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    "inventory_private": {
+        "BACKEND": "inventory.storage.PrivateInventoryStorage",
+        "OPTIONS": {"location": INVENTORY_MEDIA_ROOT},
+    },
+}
 
 
 # Local development defaults. Production uses laneslane.production.
@@ -29,6 +39,7 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 # Application definition
 
 INSTALLED_APPS = [
+    'inventory.apps.InventoryConfig',
     'MainPage.apps.MainpageConfig',
     'django.contrib.admin',
     'django.contrib.auth',

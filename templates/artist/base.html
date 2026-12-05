@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Lane's Lane{% endblock %}
+{% block brand %}Lane's Lane{% endblock %}
+
+{% block navigation %}
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'contact' %}">Contact info</a></li>
+    <li><a href="{% url 'gallery' %}">Gallery</a></li>
+    <li><a class="brand-link" href="{% url 'painted_tips:landing' %}">Painted Tips</a></li>
+{% endblock %}

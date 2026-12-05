@@ -22,6 +22,7 @@ from django.urls import include, path
 from django.views.generic import RedirectView
 
 urlpatterns = [
+    path("painted-tips/", include("inventory.urls")),
     path("", include("MainPage.urls")),
     path("MainPage/", RedirectView.as_view(pattern_name="home", permanent=True)),
     path('admin/', admin.site.urls),
